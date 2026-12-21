@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — Smart Armiky ERP</title>
+  <link rel="icon" href="assets/logo-armiky-smart.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="login">
+    <!-- Panneau de marque -->
+    <section class="login-brand" aria-hidden="true">
+      <img src="assets/logo-armiky-power.png" alt="" class="login-brand-logo">
+      <div>
+        <h1>Pilotez toute votre usine<br>depuis une seule plateforme.</h1>
+        <p>Ventes, production, stocks, achats, qualité, maintenance, finance et RH — connectés en temps réel.</p>
+        <ul class="login-modules">
+          <li>Ventes et CRM</li><li>Production et MRP</li><li>Stocks et entrepôts</li><li>Achats</li>
+          <li>Qualité</li><li>Maintenance GMAO</li><li>Finance</li><li>Ressources humaines</li>
+        </ul>
+      </div>
+      <div class="login-brand-foot">
+        <img src="assets/logo-rima.png" alt="" class="login-rima">
+        <span>Solution ERP conçue par RIMA ERP Solutions</span>
+      </div>
+    </section>
+
+    <!-- Formulaire -->
+    <main class="login-main">
+      <form id="login-form" class="login-card" novalidate>
+        <img src="assets/logo-armiky-smart.png" alt="Armiky Smart" class="login-logo">
+        <div>
+          <h2>Connexion</h2>
+          <p class="muted" style="margin:4px 0 0">Accédez à votre espace Smart Armiky ERP.</p>
+        </div>
+        <div id="alert" class="login-alert" role="alert" hidden></div>
+
+        <div class="login-field">
+          <label for="username">Nom d'utilisateur</label>
+          <input id="username" class="input" name="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="login-field">
+          <label for="password">Mot de passe</label>
+          <input id="password" class="input" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="login-row">
+          <label class="login-remember"><input id="remember" type="checkbox"> Rester connecté</label>
+          <a href="#" id="forgot">Mot de passe oublié ?</a>
+        </div>
+        <button id="submit" type="submit" class="btn btn-primary login-submit">Se connecter</button>
+      </form>
+
+      <!-- Nouveau mot de passe (après le lien reçu par e-mail) -->
+      <form id="reset-form" class="login-card" novalidate hidden>
+        <img src="assets/logo-armiky-smart.png" alt="Armiky Smart" class="login-logo">
+        <h2>Nouveau mot de passe</h2>
+        <div id="reset-alert" class="login-alert" role="alert" hidden></div>
+        <div class="login-field"><label for="np1">Nouveau mot de passe</label><input id="np1" class="input" type="password" autocomplete="new-password"></div>
+        <div class="login-field"><label for="np2">Confirmation</label><input id="np2" class="input" type="password" autocomplete="new-password"></div>
+        <button type="submit" class="btn btn-primary login-submit">Enregistrer</button>
+      </form>
+      <p class="login-copy">Smart Armiky ERP v2.0 · © 2026 RIMA · Tous droits réservés</p>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/core/supabase.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Armiky ERP</title>
+  <link rel="icon" href="assets/logo-armiky-smart.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Barre latérale de navigation -->
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="sidebar-brand">
+        <div class="brand-mark">SA</div>
+        <div class="brand-text"><strong>Smart Armiky</strong><span>ERP industriel · RIMA</span></div>
+      </div>
+      <nav class="sidebar-nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <button class="collapse-btn" id="collapse" title="Réduire / déplier le menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg>
+          <span>Réduire le menu</span>
+        </button>
+      </div>
+    </aside>
+    <div class="scrim"></div>
+
+    <div class="main">
+      <!-- Barre supérieure : recherche, notifications, profil -->
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="Ouvrir le menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <div class="global-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input id="global-search" type="search" placeholder="Rechercher un article, client, commande, OF… (Ctrl+K)" aria-label="Recherche globale" autocomplete="off">
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <div class="topbar-right">
+          <div style="position:relative"><button class="icon-btn" id="notif-btn" aria-label="Notifications"></button></div>
+          <div class="user-menu" id="user-zone"></div>
+        </div>
+      </header>
+
+      <main class="content" id="content">
+        <div class="loading"><span class="spinner"></span>Chargement de l'ERP…</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bibliothèque officielle Supabase (client JavaScript) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+
+  <!-- Socle -->
+  <script src="js/core/supabase.js"></script>
+  <script src="js/core/format.js"></script>
+  <script src="js/core/icons.js"></script>
+  <script src="js/core/errors.js"></script>
+  <script src="js/core/ui.js"></script>
+  <script src="js/core/api.js"></script>
+  <script src="js/core/auth.js"></script>
+  <script src="js/core/form.js"></script>
+  <script src="js/core/table.js"></script>
+  <script src="js/core/crud.js"></script>
+  <script src="js/core/charts.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/core/shell.js"></script>
+  <script src="js/core/shared.js"></script>
+
+  <!-- Modules (l'ordre définit l'ordre du menu) -->
+  <script src="js/modules/dashboard/dashboard.js"></script>
+  <script src="js/modules/ventes/ventes.js"></script>
+  <script src="js/modules/production/production.js"></script>
+  <script src="js/modules/stocks/stocks.js"></script>
+  <script src="js/modules/achats/achats.js"></script>
+  <script src="js/modules/qualite/qualite.js"></script>
+  <script src="js/modules/maintenance/maintenance.js"></script>
+  <script src="js/modules/finance/finance.js"></script>
+  <script src="js/modules/rh/rh.js"></script>
+  <script src="js/modules/admin/admin.js"></script>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
